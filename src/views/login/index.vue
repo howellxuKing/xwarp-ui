@@ -88,10 +88,15 @@
         >{{ $t('login.logIn') }}
       </el-button>
 
+      <a
+        v-if="registerEnable === 1 && registerHref"
+        class="el-button el-button--primary el-button--small register-entry"
+        :href="registerHref"
+      >{{ $t('login.register') }}</a>
       <el-button
+        v-else-if="registerEnable === 1"
         type="primary"
         style="width: 100%; margin: 0"
-        v-if="registerEnable === 1"
       >
         <router-link to="/register" custom v-slot="{ navigate }">
           <span @click="navigate" role="link">{{ $t('login.register') }}</span>
@@ -105,6 +110,7 @@
 import LangSelect from '@/components/LangSelect'
 import { setting } from '@/api/system'
 import { generateCaptcha } from '@/api/account'
+import { publicRegisterUrl } from '@/utils/public-register-url'
 
 export default {
   name: 'index',
@@ -168,6 +174,7 @@ export default {
       passwordType: 'password',
       redirect: undefined,
       registerEnable: 0,
+      registerHref: '',
       systemName: '',
       captchaEnable: 0
     }
@@ -238,8 +245,9 @@ export default {
       })
     },
     setting() {
-      setting().then((response) => {
+      return setting().then((response) => {
         const { data } = response
+        this.registerHref = publicRegisterUrl(data.registerUrl, window.location.href)
         this.registerEnable = data.registerEnable
         this.systemName = data.systemName
         this.captchaEnable = data.captchaEnable
@@ -384,6 +392,22 @@ $light_gray: #eee;
       cursor: pointer;
       vertical-align: middle;
     }
+  }
+
+  .register-entry {
+    display: block;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+  }
+
+  .register-entry:hover,
+  .register-entry:focus {
+    color: #fff;
+    text-decoration: none;
   }
 
   .thirdparty-button {
