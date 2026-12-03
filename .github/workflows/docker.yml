@@ -39,6 +39,7 @@ jobs:
           node tests/session-expiry.cjs
           node tests/session-interceptor.cjs
           node tests/registration.cjs
+          node tests/public-register-url.cjs
 
       - name: Isolated registration browser acceptance
         run: |

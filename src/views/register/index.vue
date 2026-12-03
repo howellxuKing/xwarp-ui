@@ -1,7 +1,7 @@
 <template>
   <div class="login-container">
     <el-form
-      v-if="!credentials"
+      v-if="!publicRedirect && !credentials"
       ref="registerForm"
       :model="registerForm"
       :rules="registerRules"
@@ -53,7 +53,7 @@
       </el-button>
     </el-form>
 
-    <section v-else class="login-form registration-result" aria-labelledby="registration-result-title">
+    <section v-else-if="credentials" class="login-form registration-result" aria-labelledby="registration-result-title">
       <div class="title-container">
         <h3 id="registration-result-title" class="title">{{ $t('register.resultTitle') }}</h3>
       </div>
@@ -85,6 +85,7 @@
 import copy from 'copy-to-clipboard'
 import { generateCaptcha } from '@/api/account'
 import { setting } from '@/api/system'
+import { publicRegisterUrl } from '@/utils/public-register-url'
 
 export default {
   name: 'Register',
@@ -101,6 +102,7 @@ export default {
       credentials: null,
       credentialsSaved: false,
       settingsLoaded: false,
+      publicRedirect: false,
       captchaImg: '',
       captchaEnable: 0,
       registerRules: {
@@ -119,6 +121,12 @@ export default {
   },
   created() {
     setting().then(({ data }) => {
+      const href = publicRegisterUrl(data.registerUrl, window.location.href)
+      if (href) {
+        this.publicRedirect = true
+        window.location.replace(href)
+        return
+      }
       this.captchaEnable = data.captchaEnable
       this.settingsLoaded = true
       if (this.captchaEnable) this.handleCaptchaGenerate()
