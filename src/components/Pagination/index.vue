@@ -4,8 +4,9 @@
       :background="background"
       :current-page.sync="currentPage"
       :page-size.sync="pageSize"
-      :layout="layout"
+      :layout="paginationLayout"
       :page-sizes="pageSizes"
+      :pager-count="pagerCount"
       :total="total"
       v-bind="$attrs"
       @size-change="handleSizeChange"
@@ -16,6 +17,7 @@
 
 <script>
 import { scrollTo } from '@/utils/scroll-to'
+import { mapGetters } from 'vuex'
 
 export default {
   name: 'Pagination',
@@ -56,6 +58,15 @@ export default {
     }
   },
   computed: {
+    ...mapGetters(['device']),
+    paginationLayout() {
+      // sizes + jumper need more than a phone width and get clipped
+      return this.device === 'mobile' ? 'total, prev, pager, next' : this.layout
+    },
+    pagerCount() {
+      // element-ui only accepts odd values from 5 to 21
+      return this.device === 'mobile' ? 5 : 7
+    },
     currentPage: {
       get() {
         return this.page

@@ -1,6 +1,6 @@
 <template>
   <el-row :gutter="40" class="panel-group">
-    <el-col :xs="12" :sm="12" :lg="6" class="card-panel-col">
+    <el-col :xs="24" :sm="12" :lg="6" class="card-panel-col">
       <div class="card-panel">
         <div class="card-panel-icon-wrapper icon-sysinfo">
           <svg-icon icon-class="sysinfo" class-name="card-panel-icon" />
@@ -13,7 +13,7 @@
         </div>
       </div>
     </el-col>
-    <el-col :xs="12" :sm="12" :lg="6" class="card-panel-col">
+    <el-col :xs="24" :sm="12" :lg="6" class="card-panel-col">
       <div class="card-panel">
         <div class="card-panel-icon-wrapper icon-sysinfo">
           <svg-icon icon-class="sysinfo" class-name="card-panel-icon" />
@@ -26,7 +26,7 @@
         </div>
       </div>
     </el-col>
-    <el-col :xs="12" :sm="12" :lg="6" class="card-panel-col">
+    <el-col :xs="24" :sm="12" :lg="6" class="card-panel-col">
       <div class="card-panel">
         <div class="card-panel-icon-wrapper icon-sysinfo">
           <svg-icon icon-class="sysinfo" class-name="card-panel-icon" />
@@ -39,7 +39,7 @@
         </div>
       </div>
     </el-col>
-    <el-col :xs="12" :sm="12" :lg="6" class="card-panel-col">
+    <el-col :xs="24" :sm="12" :lg="6" class="card-panel-col">
       <div class="card-panel">
         <div class="card-panel-icon-wrapper icon-node">
           <svg-icon icon-class="node" class-name="card-panel-icon" />
@@ -50,7 +50,7 @@
         </div>
       </div>
     </el-col>
-    <el-col :xs="12" :sm="12" :lg="6" class="card-panel-col">
+    <el-col :xs="24" :sm="12" :lg="6" class="card-panel-col">
       <div class="card-panel">
         <div class="card-panel-icon-wrapper icon-user">
           <svg-icon icon-class="account" class-name="card-panel-icon" />
@@ -61,7 +61,7 @@
         </div>
       </div>
     </el-col>
-    <el-col :xs="12" :sm="12" :lg="6" class="card-panel-col">
+    <el-col :xs="24" :sm="12" :lg="6" class="card-panel-col">
       <div class="card-panel">
         <div class="card-panel-icon-wrapper icon-flow">
           <svg-icon icon-class="flow" class-name="card-panel-icon" />
@@ -77,7 +77,7 @@
         </div>
       </div>
     </el-col>
-    <el-col :xs="12" :sm="12" :lg="6" class="card-panel-col">
+    <el-col :xs="24" :sm="12" :lg="6" class="card-panel-col">
       <div class="card-panel">
         <div class="card-panel-icon-wrapper icon-flow">
           <svg-icon icon-class="flow" class-name="card-panel-icon" />
@@ -93,7 +93,7 @@
         </div>
       </div>
     </el-col>
-    <el-col :xs="12" :sm="12" :lg="6" class="card-panel-col">
+    <el-col :xs="24" :sm="12" :lg="6" class="card-panel-col">
       <div class="card-panel">
         <div class="card-panel-icon-wrapper icon-time">
           <svg-icon icon-class="time" class-name="card-panel-icon" />
@@ -281,21 +281,45 @@ export default {
   }
 }
 
-@media (max-width: 550px) {
-  .card-panel-description {
-    display: none;
-  }
+@media (max-width: 767px) {
+  .panel-group {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
 
-  .card-panel-icon-wrapper {
-    float: none !important;
-    width: 100%;
-    height: 100%;
-    margin: 0 !important;
+    .card-panel-col {
+      margin-bottom: 12px;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
 
-    .svg-icon {
-      display: block;
-      margin: 14px auto !important;
-      float: none !important;
+    .card-panel {
+      height: auto;
+      min-height: 76px;
+
+      .card-panel-icon-wrapper {
+        margin: 12px 0 12px 12px;
+        padding: 8px;
+      }
+
+      .card-panel-icon {
+        font-size: 32px;
+      }
+
+      .card-panel-description {
+        float: none;
+        margin: 0;
+        padding: 16px 36px 14px 72px;
+
+        .card-panel-text,
+        h3 {
+          white-space: normal;
+          word-break: break-word;
+        }
+
+        h3 {
+          font-size: 16px;
+        }
+      }
     }
   }
 }
