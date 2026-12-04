@@ -80,6 +80,7 @@
       <el-table-column
         :label="$t('table.createTime')"
         align="center"
+        min-width="168"
         class-name="small-padding fixed-width"
       >
         <template slot-scope="{ row }">

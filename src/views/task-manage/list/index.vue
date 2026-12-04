@@ -97,6 +97,7 @@
       <el-table-column
         :label="$t('table.actions')"
         align="center"
+        min-width="140"
         class-name="small-padding fixed-width"
       >
         <template slot-scope="{ row, $index }">

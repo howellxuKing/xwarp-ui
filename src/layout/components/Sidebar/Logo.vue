@@ -92,7 +92,9 @@ export default {
 
     & .sidebar-title {
       display: inline-block;
+      max-width: calc(100% - 48px);
       margin: 0;
+      overflow: hidden;
       color: var(--sidebar-active-text, #fff);
       font-weight: 600;
       line-height: 50px;
@@ -100,6 +102,8 @@ export default {
       font-family: Avenir, Helvetica Neue, Arial, Helvetica, sans-serif;
       letter-spacing: 0.5px;
       vertical-align: middle;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
   }
 

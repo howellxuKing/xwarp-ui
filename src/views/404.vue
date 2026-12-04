@@ -253,4 +253,25 @@ export default {
     }
   }
 }
+
+@media (max-width: 767px) {
+  .wscn-http404-container {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    padding: 32px 16px;
+  }
+
+  .wscn-http404 {
+    width: 100%;
+    padding: 0;
+
+    .pic-404,
+    .bullshit {
+      float: none;
+      width: 100%;
+    }
+  }
+}
 </style>

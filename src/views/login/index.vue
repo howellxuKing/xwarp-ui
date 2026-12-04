@@ -33,7 +33,7 @@
         />
       </el-form-item>
 
-      <el-form-item prop="pass">
+      <el-form-item prop="pass" class="password-item">
         <span class="svg-container">
           <svg-icon icon-class="pass" />
         </span>
@@ -372,14 +372,21 @@ $light_gray: #eee;
     }
   }
 
+  .password-item {
+    ::v-deep .el-input__suffix {
+      right: 32px;
+    }
+  }
+
   .show-pwd {
     position: absolute;
-    right: 10px;
+    right: 12px;
     top: 7px;
     font-size: 16px;
     color: $dark_gray;
     cursor: pointer;
     user-select: none;
+    z-index: 2;
   }
 
   .captcha {
@@ -416,7 +423,25 @@ $light_gray: #eee;
     bottom: 6px;
   }
 
-  @media only screen and (max-width: 470px) {
+  @media only screen and (max-width: 767px) {
+    overflow: auto;
+
+    .login-form {
+      width: 100%;
+      padding: 48px 16px 40px;
+      overflow: visible;
+    }
+
+    .title-container .title {
+      font-size: 22px;
+      margin-bottom: 24px;
+    }
+
+    .captcha img {
+      height: 40px;
+      max-width: 108px;
+    }
+
     .thirdparty-button {
       display: none;
     }
